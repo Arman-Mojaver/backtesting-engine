@@ -1,6 +1,6 @@
 SHELL = /bin/bash
 
-.PHONY: help bash logs up in down build buildr push pull pushr pullr upr inr downr fmt test lint deny machete ci
+.PHONY: help bash logs up in down build buildr push pull pushr pullr upr inr downr fmt test lint deny machete ci ui
 
 .DEFAULT_GOAL := help
 
@@ -83,3 +83,6 @@ machete: ## Check for unused dependencies with cargo-machete
 	cargo machete
 
 ci: lint test deny machete ## Run the CI gates locally (same as CI)
+
+ui:
+	open http://localhost:8000/
